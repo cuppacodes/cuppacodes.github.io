@@ -3,21 +3,238 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cuppacodes</title>
-  <meta name="description" content="FiveM servers, assets and tools by cuppacodes.">
+  <title>cuppacodes · FiveM vehicles, interiors &amp; tools</title>
+  <meta name="description" content="Open-source vehicles, interiors, props and tools for FiveM and GTA V Enhanced, by cuppacodes.">
+  <meta name="theme-color" content="#170d0b">
+  <meta property="og:title" content="cuppacodes">
+  <meta property="og:description" content="Open-source vehicles, interiors, props and tools for FiveM and GTA V Enhanced.">
+  <meta property="og:image" content="https://cuppacodes.com/assets/logo.jpg">
+  <meta property="og:url" content="https://cuppacodes.com/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 18px/1.6 system-ui, sans-serif; text-align: center; }
-    main { padding: 2rem; max-width: 32rem; }
-    h1 { font-size: 2.5rem; margin: 0 0 .5rem; }
+    @font-face { font-family: "Pixelify Sans"; src: url(assets/pixelify.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+    :root {
+      color-scheme: dark;
+      --bg: #170d0b;
+      --panel: #221412;
+      --line: #4a2f25;
+      --shadow: #0a0403;
+      --cream: #edcda7;
+      --orange: #ec6c2f;
+      --muted: #c4a58c;
+      --px: "Pixelify Sans", ui-monospace, "Cascadia Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    * { font-variant-ligatures: none !important; } /* the pixel font draws "fl" as a wrong glyph; !important beats the font shorthand reset */
+    body {
+      margin: 0; color: var(--cream); font: 1.05rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(60rem 28rem at 85% -6rem, rgba(236,108,47,.20), transparent 70%),
+        radial-gradient(40rem 24rem at 0% 30rem, rgba(236,108,47,.07), transparent 70%),
+        var(--bg);
+    }
     a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: var(--px); font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: .01em; }
+    p { margin: 0; }
+    .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+
+    /* top bar */
+    .bar { position: sticky; top: 0; z-index: 10; background: rgba(23,13,11,.88); backdrop-filter: blur(8px); border-bottom: 3px solid var(--line); }
+    .bar .wrap { display: flex; align-items: center; gap: 1.25rem; min-height: 3.75rem; }
+    .brand { font: 700 1.35rem var(--px); text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: .6rem; }
+    .brand img { width: 2rem; height: 2rem; image-rendering: pixelated; border: 2px solid var(--line); }
+    .brand b { color: var(--orange); font-weight: 700; }
+    .bar nav { display: flex; gap: 1.4rem; font: 500 1.05rem var(--px); }
+    .bar nav a { text-decoration: none; color: var(--muted); }
+    .bar nav a:hover { color: var(--cream); }
+
+    /* buttons + tags */
+    .btn { display: inline-block; font: 700 1.05rem var(--px); text-decoration: none; padding: .55rem 1.1rem; border: 3px solid var(--cream); color: #1a0c08; background: var(--orange); box-shadow: 4px 4px 0 var(--shadow); transition: transform .08s steps(2), box-shadow .08s steps(2); }
+    .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+    .btn.ghost { background: transparent; color: var(--cream); }
+    .btn.small { padding: .3rem .8rem; font-size: .95rem; }
+    .tag { font: 600 .8rem var(--px); text-transform: uppercase; letter-spacing: .08em; padding: .1rem .5rem; border: 2px solid var(--orange); color: var(--orange); white-space: nowrap; }
+    .tag.dim { border-color: var(--line); color: var(--muted); }
+
+    /* hero */
+    .hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 7vw, 5rem); }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+    .eyebrow { display: inline-block; margin-bottom: 1.25rem; }
+    h1 { font-size: clamp(2.6rem, 7vw, 4.9rem); }
+    h1 em { font-style: normal; color: var(--orange); }
+    .cursor { display: inline-block; width: .42em; height: .78em; margin-left: .12em; background: var(--orange); vertical-align: -.02em; animation: blink 1.1s steps(1) infinite; }
+    .lede { margin: 1.4rem 0 2rem; max-width: 34rem; color: var(--muted); font-size: 1.15rem; }
+    .lede strong { color: var(--cream); font-weight: 600; }
+    .cta { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .sign { justify-self: center; width: min(26rem, 100%); border: 4px solid var(--cream); box-shadow: 10px 10px 0 var(--shadow); transform: rotate(2.5deg); transform-origin: 50% -2rem; animation: sway 6s ease-in-out infinite; }
+    .sign img { width: 100%; image-rendering: pixelated; }
+
+    /* sections */
+    section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+    .kicker { font: 600 1rem var(--px); color: var(--orange); margin-bottom: .5rem; }
+    h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-bottom: 2rem; }
+    .card { background: var(--panel); border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--shadow); }
+    .feature { display: grid; grid-template-columns: 1.35fr 1fr; }
+    .feature.flip { grid-template-columns: 1fr 1.2fr; }
+    .shots { padding: 1rem; }
+    .shots > img, .shots .main { border: 3px solid var(--line); width: 100%; }
+    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: .6rem; }
+    .thumbs a { border: 3px solid var(--line); display: block; overflow: hidden; }
+    .thumbs a:hover { border-color: var(--orange); }
+    .thumbs img { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
+    .copy { padding: clamp(1.25rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
+    .copy h3 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+    .copy p { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .specs { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: 0; font-size: .98rem; }
+    .specs dt { font: 600 .95rem var(--px); color: var(--orange); }
+    .specs dd { margin: 0; color: var(--cream); }
+    .plan { background: #f3ecdf; padding: 1rem; margin: 1rem; border: 3px solid var(--line); }
+    .plan figcaption { font: 600 .9rem var(--px); color: #4a2f25; margin-top: .5rem; text-transform: uppercase; letter-spacing: .06em; }
+
+    /* menu board */
+    .menu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+    .item { display: block; height: 100%; padding: 1.1rem 1.25rem 1.2rem; text-decoration: none; background: var(--panel); border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--shadow); transition: transform .08s steps(2), border-color .08s; }
+    .item:hover { border-color: var(--orange); transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--shadow); }
+    .item .row { display: flex; align-items: center; gap: .75rem; }
+    .item .name { font: 700 1.3rem var(--px); }
+    .item:hover .name { color: var(--orange); }
+    .item .leader { flex: 1; border-bottom: 3px dotted var(--line); transform: translateY(.35rem); min-width: 1rem; }
+    .item p { margin-top: .45rem; color: var(--muted); font-size: .98rem; line-height: 1.55; }
+
+    footer { border-top: 3px solid var(--line); padding: 2.5rem 0 3rem; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; justify-content: space-between; }
+    footer .brand { margin: 0; color: var(--cream); }
+    footer p { font-size: .95rem; max-width: 34rem; }
+    footer nav { display: flex; gap: 1.25rem; font: 600 1rem var(--px); }
+
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes sway { 50% { transform: rotate(-1.5deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+    @media (max-width: 52rem) {
+      .hero .wrap, .feature, .feature.flip { grid-template-columns: 1fr; }
+      .sign { order: -1; width: min(17rem, 80%); }
+      .menu { grid-template-columns: 1fr; }
+      .bar nav a:not(:last-child) { display: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>cuppacodes</h1>
-    <p>I build FiveM servers, assets and tools.</p>
-    <p><a href="https://github.com/cuppacodes">github.com/cuppacodes</a></p>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/logo.jpg" alt="" width="32" height="32"><span>cuppa<b>codes</b></span></a>
+      <nav aria-label="Sections">
+        <a href="#special">Vehicle</a>
+        <a href="#interior">Interior</a>
+        <a href="#menu">Menu</a>
+        <a href="https://github.com/cuppacodes">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <span class="tag eyebrow">&lt;/&gt; open source · GPLv3</span>
+          <h1>Fresh-brewed <em>FiveM</em> builds<span class="cursor" aria-hidden="true"></span></h1>
+          <p class="lede">Vehicles, interiors, props and the tools to build them, for <strong>FiveM</strong> and <strong>GTA V Enhanced</strong>. Modelled in Blender, tested in game, shared for free.</p>
+          <div class="cta">
+            <a class="btn" href="#special">See what's brewing</a>
+            <a class="btn ghost" href="https://github.com/cuppacodes">github.com/cuppacodes</a>
+          </div>
+        </div>
+        <div class="sign"><img src="assets/logo.jpg" alt="cuppacodes logo: pixel-art lettering beside a steaming coffee cup" width="460" height="460"></div>
+      </div>
+    </div>
+
+    <section id="special">
+      <div class="wrap">
+        <p class="kicker">// today's special</p>
+        <h2>Skiver Runt</h2>
+        <article class="card feature">
+          <div class="shots">
+            <img class="main" src="assets/runt-hero.jpg" width="1280" height="720" alt="The Skiver Runt, a burgundy 1940s-style mini semi tractor, front three-quarter view" loading="lazy">
+            <div class="thumbs">
+              <a href="assets/runt-side.jpg" target="_blank" rel="noopener"><img src="assets/runt-side.jpg" width="1280" height="720" alt="Skiver Runt from the side" loading="lazy"></a>
+              <a href="assets/runt-engine_bay.jpg" target="_blank" rel="noopener"><img src="assets/runt-engine_bay.jpg" width="1280" height="720" alt="Bonnet up, showing the Detroit 6-71 engine" loading="lazy"></a>
+              <a href="assets/runt-cab.jpg" target="_blank" rel="noopener"><img src="assets/runt-cab.jpg" width="1280" height="720" alt="Inside the cab" loading="lazy"></a>
+              <a href="assets/runt-wasteland.jpg" target="_blank" rel="noopener"><img src="assets/runt-wasteland.jpg" width="1280" height="720" alt="The wasteland scrap-hauler build" loading="lazy"></a>
+            </div>
+          </div>
+          <div class="copy">
+            <div class="tags"><span class="tag">vehicle</span><span class="tag dim">add-on</span><span class="tag dim">mod kit</span></div>
+            <p>A mini 1940s-style semi tractor. It leaves the Skiver works in factory burgundy with a chrome grille, round headlamps and a green Detroit 6-71 under the bonnet. The mod kit turns it into anything from a stake-bed farm truck to a wasteland scrap hauler.</p>
+            <dl class="specs">
+              <dt>spawn</dt><dd>runt</dd>
+              <dt>engine</dt><dd>Detroit 6-71, modelled from scratch</dd>
+              <dt>for</dt><dd>GTA V Enhanced and legacy FiveM</dd>
+            </dl>
+            <div class="cta">
+              <a class="btn" href="https://github.com/cuppacodes/skiver-runt/releases/latest">Download</a>
+              <a class="btn ghost" href="https://github.com/cuppacodes/skiver-runt">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="interior">
+      <div class="wrap">
+        <p class="kicker">// from the back room</p>
+        <h2>Magpie Pawn</h2>
+        <article class="card feature flip">
+          <div class="copy">
+            <div class="tags"><span class="tag">interior · MLO</span><span class="tag dim">source only</span><span class="tag dim">work in progress</span></div>
+            <p>A walk-in interior for GTA V Enhanced. A Downtown Vinewood block becomes a pawn shop with a trade counter, warehouse, store room and office, plus a big home with a garage, bar, cinema and roof patio. Windows you can see through, doors and roller doors that work.</p>
+            <dl class="specs">
+              <dt>floors</dt><dd>four, every room planned to scale</dd>
+              <dt>build</dt><dd>from your own copy of the game, so no Rockstar files are shared</dd>
+            </dl>
+            <div class="cta">
+              <a class="btn" href="https://github.com/cuppacodes/magpie-pawn">Source</a>
+              <a class="btn ghost" href="https://github.com/cuppacodes/magpie-pawn/tree/main/floorplans">All floor plans</a>
+            </div>
+          </div>
+          <figure class="plan">
+            <a href="assets/pawn-plan.jpg" target="_blank" rel="noopener"><img src="assets/pawn-plan.jpg" width="1376" height="720" alt="Colour-coded ground floor plan of Magpie Pawn: pawn shop on the left, house on the right" loading="lazy"></a>
+            <figcaption>Ground floor plan</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <p class="kicker">// the rest of the order</p>
+        <h2>On the menu</h2>
+        <ul class="menu">
+          <li><a class="item" href="https://github.com/cuppacodes/bfkaddi"><span class="row"><span class="name">BF Kaddi</span><span class="leader"></span><span class="tag">vehicle</span></span><p>A lore-friendly 9K panel van with its own modelled PD130 turbo-diesel engine.</p></a></li>
+          <li><a class="item" href="https://github.com/cuppacodes/parts-library"><span class="row"><span class="name">Parts library</span><span class="leader"></span><span class="tag">parts</span></span><p>Props, engines, wheels, textures and build tools made in Blender with Python. Any build can pull them in.</p></a></li>
+          <li><a class="item" href="https://github.com/cuppacodes/cuppa_vinyard"><span class="row"><span class="name">Cuppa Vineyard</span><span class="leader"></span><span class="tag">script</span></span><p>A wine job: harvest grapes across five vineyard zones, craft seven recipes, then age and drink them. Six levels of drunk.</p></a></li>
+          <li><a class="item" href="https://github.com/cuppacodes/cuppa_limit"><span class="row"><span class="name">Cuppa Limit</span><span class="leader"></span><span class="tag">script</span></span><p>A vehicle speed limiter in MPH or KPH, with braking force and optional warnings.</p></a></li>
+          <li><a class="item" href="https://github.com/cuppacodes/ox_inventory_item_converter"><span class="row"><span class="name">Item converter</span><span class="leader"></span><span class="tag">tool</span></span><p>Turns QB-Core, OX and SQL inventory items into OX Inventory format, with duplicate detection.</p></a></li>
+          <li><a class="item" href="https://github.com/cuppacodes/fivem-local-harness"><span class="row"><span class="name">Local harness</span><span class="leader"></span><span class="tag">tool</span></span><p>Lets an AI agent test changes on a local dev server: screenshots, input, txAdmin control and safe restarts.</p></a></li>
+          <li><a class="item" href="https://github.com/cuppacodes/fivem-vehicle-workflow"><span class="row"><span class="name">FiveM workflow skills</span><span class="leader"></span><span class="tag">skill</span></span><p>Claude Code skills for add-on vehicles, MLO interiors, props and peds, built the way Rockstar builds theirs.</p></a></li>
+          <li><a class="item" href="https://github.com/cuppacodes/blender-skill"><span class="row"><span class="name">Blender skill</span><span class="leader"></span><span class="tag">skill</span></span><p>A Claude Code skill for Blender 5.x: modelling, rendering, PBR, UVs, baking and Sollumz facts.</p></a></li>
+        </ul>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/logo.jpg" alt="" width="32" height="32"><span>cuppa<b>codes</b></span></a>
+      <p>All work is GPLv3 unless a repo says otherwise. Please don't pass it off as your own.</p>
+      <nav><a href="https://github.com/cuppacodes">GitHub</a><a href="https://github.com/cuppacodes?tab=repositories">All repos</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
