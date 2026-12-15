@@ -83,10 +83,23 @@
     .feature { display: grid; grid-template-columns: 1.35fr 1fr; }
     .feature.flip { grid-template-columns: 1fr 1.2fr; }
     .shots { padding: 1rem; }
-    .shots > img, .shots .main { border: 3px solid var(--line); width: 100%; }
-    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: .6rem; }
+    .stage { position: relative; aspect-ratio: var(--ar, 16/9); border: 3px solid var(--line); background: var(--shadow); touch-action: pan-y; user-select: none; }
+    .stage img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+    .stage.contain { background: #f3ecdf; }
+    .stage.contain img { object-fit: contain; }
+    .stage .nav { position: absolute; top: 50%; translate: 0 -50%; width: 2.6rem; height: 3.2rem; display: grid; place-items: center; font: 700 1.9rem/1 var(--px); color: var(--cream); background: rgba(23,13,11,.82); border: 3px solid var(--cream); cursor: pointer; }
+    .stage .prev { left: .6rem; }
+    .stage .next { right: .6rem; }
+    .stage .nav:hover { background: var(--orange); color: #1a0c08; }
+    .stage .nav:focus-visible, .stage:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .stage .count, .stage .full { position: absolute; bottom: .6rem; font: 600 .85rem system-ui, sans-serif; padding: .1rem .6rem; color: var(--cream); background: rgba(23,13,11,.82); border: 2px solid var(--line); }
+    .stage .count { left: .6rem; }
+    .stage .full { right: .6rem; text-decoration: none; }
+    .stage .full:hover { border-color: var(--orange); color: var(--orange); }
+    .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin-top: .6rem; }
     .thumbs a { border: 3px solid var(--line); display: block; overflow: hidden; }
-    .thumbs a:hover { border-color: var(--orange); }
+    .thumbs a:hover, .thumbs a[aria-current] { border-color: var(--orange); }
+    .shots.live .thumbs a:not([aria-current]) img { opacity: .7; }
     .thumbs img { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
     .copy { padding: clamp(1.25rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
     .copy h3 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
@@ -161,8 +174,9 @@
         <h2>Skiver Runt</h2>
         <article class="card feature">
           <div class="shots">
-            <img class="main" src="assets/runt-hero.jpg" width="1280" height="720" alt="The Skiver Runt, a burgundy 1940s-style mini semi tractor, front three-quarter view" loading="lazy">
+            <div class="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Skiver Runt photos"><img src="assets/runt-hero.jpg" width="1280" height="720" alt="The Skiver Runt, a burgundy 1940s-style mini semi tractor, front three-quarter view" draggable="false"></div>
             <div class="thumbs">
+              <a href="assets/runt-hero.jpg" target="_blank" rel="noopener"><img src="assets/runt-hero.jpg" width="1280" height="720" alt="The Skiver Runt, a burgundy 1940s-style mini semi tractor, front three-quarter view" loading="lazy"></a>
               <a href="assets/runt-side.jpg" target="_blank" rel="noopener"><img src="assets/runt-side.jpg" width="1280" height="720" alt="Skiver Runt from the side" loading="lazy"></a>
               <a href="assets/runt-engine_bay.jpg" target="_blank" rel="noopener"><img src="assets/runt-engine_bay.jpg" width="1280" height="720" alt="Bonnet up, showing the Detroit 6-71 engine" loading="lazy"></a>
               <a href="assets/runt-cab.jpg" target="_blank" rel="noopener"><img src="assets/runt-cab.jpg" width="1280" height="720" alt="Inside the cab" loading="lazy"></a>
@@ -205,8 +219,9 @@
             </div>
           </div>
           <div class="shots">
-            <img class="main" src="assets/kaddi-hero.jpg" width="1280" height="720" alt="The BF Kaddi, a white 9K panel van with amber roof beacons, front three-quarter view" loading="lazy">
+            <div class="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="BF Kaddi photos"><img src="assets/kaddi-hero.jpg" width="1280" height="720" alt="The BF Kaddi, a white 9K panel van with amber roof beacons, front three-quarter view" draggable="false"></div>
             <div class="thumbs">
+              <a href="assets/kaddi-hero.jpg" target="_blank" rel="noopener"><img src="assets/kaddi-hero.jpg" width="1280" height="720" alt="The BF Kaddi, a white 9K panel van with amber roof beacons, front three-quarter view" loading="lazy"></a>
               <a href="assets/kaddi-side.jpg" target="_blank" rel="noopener"><img src="assets/kaddi-side.jpg" width="1280" height="720" alt="BF Kaddi from the side" loading="lazy"></a>
               <a href="assets/kaddi-rear.jpg" target="_blank" rel="noopener"><img src="assets/kaddi-rear.jpg" width="1280" height="720" alt="Rear three-quarter view with the split rear doors" loading="lazy"></a>
               <a href="assets/kaddi-cab.jpg" target="_blank" rel="noopener"><img src="assets/kaddi-cab.jpg" width="1280" height="720" alt="The cab, with seats and a cargo mesh behind" loading="lazy"></a>
@@ -222,13 +237,14 @@
         <p class="kicker">// from the back room</p>
         <h2>Magpie Pawn</h2>
         <article class="card feature">
-          <div class="shots">
-            <img class="main" src="assets/mlo-shop.jpg" width="1280" height="800" alt="Render of the Magpie Pawn shop floor: glass showcase counters, shelving, hanging signs and a wall of guitars" loading="lazy">
+          <div class="shots" style="--ar:16/10">
+            <div class="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Magpie Pawn photos"><img src="assets/mlo-shop.jpg" width="1280" height="800" alt="Render of the Magpie Pawn shop floor: glass showcase counters, shelving, hanging signs and a wall of guitars" draggable="false"></div>
             <div class="thumbs">
+              <a href="assets/mlo-shop.jpg" target="_blank" rel="noopener"><img src="assets/mlo-shop.jpg" width="1280" height="800" alt="Render of the Magpie Pawn shop floor: glass showcase counters, shelving, hanging signs and a wall of guitars" loading="lazy"></a>
               <a href="assets/mlo-kitchen.jpg" target="_blank" rel="noopener"><img src="assets/mlo-kitchen.jpg" width="1280" height="800" alt="Render of the house kitchen and dining room" loading="lazy"></a>
               <a href="assets/mlo-lounge.jpg" target="_blank" rel="noopener"><img src="assets/mlo-lounge.jpg" width="1280" height="800" alt="Render of the sky lounge with its bar" loading="lazy"></a>
               <a href="assets/mlo-patio.jpg" target="_blank" rel="noopener"><img src="assets/mlo-patio.jpg" width="1280" height="800" alt="Render of the roof patio with a hot tub, sun loungers and string lights" loading="lazy"></a>
-              <a href="assets/pawn-plan.jpg" target="_blank" rel="noopener"><img src="assets/pawn-plan.jpg" width="1376" height="720" alt="Colour-coded ground floor plan: pawn shop on the left, house on the right" loading="lazy"></a>
+              <a href="assets/pawn-plan.jpg" target="_blank" rel="noopener" data-fit="contain"><img src="assets/pawn-plan.jpg" width="1376" height="720" alt="Colour-coded ground floor plan: pawn shop on the left, house on the right" loading="lazy"></a>
             </div>
           </div>
           <div class="copy">
@@ -283,5 +299,35 @@
       <nav><a href="mailto:help@cuppacodes.com">Email</a><a href="https://github.com/cuppacodes">GitHub</a><a href="https://github.com/cuppacodes?tab=repositories">All repos</a></nav>
     </div>
   </footer>
+  <script>
+    // Photo sliders: thumbnails, arrows, swipe/drag and the arrow keys. Without JS the thumbnails still open each photo.
+    document.querySelectorAll('.shots').forEach(g => {
+      const stage = g.querySelector('.stage'), img = stage.querySelector('img'), thumbs = [...g.querySelectorAll('.thumbs a')];
+      const add = (tag, cls, props) => stage.appendChild(Object.assign(document.createElement(tag), { className: cls }, props));
+      const prev = add('button', 'nav prev', { type: 'button', textContent: '\u2039' }), next = add('button', 'nav next', { type: 'button', textContent: '\u203A' });
+      prev.setAttribute('aria-label', 'Previous photo'); next.setAttribute('aria-label', 'Next photo');
+      const count = add('span', 'count'), full = add('a', 'full', { target: '_blank', rel: 'noopener', textContent: 'Full size' });
+      count.setAttribute('aria-live', 'polite');
+      let i = 0, x0 = null, y0 = 0;
+      const show = n => {
+        i = (n + thumbs.length) % thumbs.length;
+        const a = thumbs[i];
+        img.src = full.href = a.href; img.alt = a.querySelector('img').alt;
+        stage.classList.toggle('contain', a.dataset.fit === 'contain');
+        thumbs.forEach((t, k) => k === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+        count.textContent = (i + 1) + ' / ' + thumbs.length;
+      };
+      thumbs.forEach((a, k) => a.addEventListener('click', e => { e.preventDefault(); show(k); }));
+      prev.onclick = () => show(i - 1); next.onclick = () => show(i + 1);
+      stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+      stage.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+      stage.addEventListener('pointerup', e => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+      });
+      g.classList.add('live'); show(0);
+    });
+  </script>
 </body>
 </html>
