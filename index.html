@@ -100,6 +100,7 @@
 
     /* menu board */
     .menu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+    .menu li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .item { display: block; height: 100%; padding: 1.1rem 1.25rem 1.2rem; text-decoration: none; background: var(--panel); border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--shadow); transition: transform .08s steps(2), border-color .08s; }
     .item:hover { border-color: var(--orange); transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--shadow); }
     .item .row { display: flex; align-items: center; gap: .75rem; }
@@ -131,7 +132,7 @@
     <div class="wrap">
       <a class="brand" href="#top"><img src="assets/logo.jpg" alt="" width="32" height="32"><span>cuppa<b>codes</b></span></a>
       <nav aria-label="Sections">
-        <a href="#special">Vehicle</a>
+        <a href="#special">Vehicles</a>
         <a href="#interior">Interior</a>
         <a href="#menu">Menu</a>
         <a href="#contact">Contact</a>
@@ -187,6 +188,37 @@
       </div>
     </section>
 
+    <section id="kaddi">
+      <div class="wrap">
+        <p class="kicker">// the workhorse</p>
+        <h2>BF Kaddi</h2>
+        <article class="card feature flip">
+          <div class="copy">
+            <div class="tags"><span class="tag">vehicle</span><span class="tag dim">add-on</span><span class="tag dim">mod kit</span><span class="tag dim">no scripts</span></div>
+            <p>A lore-friendly 9K panel van with a hand-built PD130 turbo-diesel under the bonnet and amber beacons on the cab roof. Its shop kit covers bumpers, nudge bars, roof racks, exhausts, wide-body parts and engine dress-up.</p>
+            <dl class="specs">
+              <dt>engine</dt><dd>PD130 turbo-diesel, modelled from scratch</dd>
+              <dt>mods</dt><dd>30+ shop slots, each with its own options</dd>
+              <dt>for</dt><dd>GTA V Enhanced and legacy FiveM, a drop-in resource</dd>
+            </dl>
+            <div class="cta">
+              <a class="btn" href="https://github.com/cuppacodes/bfkaddi/releases/latest">Download</a>
+              <a class="btn ghost" href="https://github.com/cuppacodes/bfkaddi">Source</a>
+            </div>
+          </div>
+          <div class="shots">
+            <img class="main" src="assets/kaddi-hero.jpg" width="1280" height="720" alt="The BF Kaddi, a white 9K panel van with amber roof beacons, front three-quarter view" loading="lazy">
+            <div class="thumbs">
+              <a href="assets/kaddi-side.jpg" target="_blank" rel="noopener"><img src="assets/kaddi-side.jpg" width="1280" height="720" alt="BF Kaddi from the side" loading="lazy"></a>
+              <a href="assets/kaddi-rear.jpg" target="_blank" rel="noopener"><img src="assets/kaddi-rear.jpg" width="1280" height="720" alt="Rear three-quarter view with the split rear doors" loading="lazy"></a>
+              <a href="assets/kaddi-cab.jpg" target="_blank" rel="noopener"><img src="assets/kaddi-cab.jpg" width="1280" height="720" alt="The cab, with seats and a cargo mesh behind" loading="lazy"></a>
+              <a href="assets/kaddi-engine.jpg" target="_blank" rel="noopener"><img src="assets/kaddi-engine.jpg" width="1280" height="720" alt="Bonnet open, showing the PD130 engine" loading="lazy"></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="interior">
       <div class="wrap">
         <p class="kicker">// from the back room</p>
@@ -217,7 +249,6 @@
         <p class="kicker">// the rest of the order</p>
         <h2>On the menu</h2>
         <ul class="menu">
-          <li><a class="item" href="https://github.com/cuppacodes/bfkaddi"><span class="row"><span class="name">BF Kaddi</span><span class="leader"></span><span class="tag">vehicle</span></span><p>A lore-friendly 9K panel van with its own modelled PD130 turbo-diesel engine.</p></a></li>
           <li><a class="item" href="https://github.com/cuppacodes/parts-library"><span class="row"><span class="name">Parts library</span><span class="leader"></span><span class="tag">parts</span></span><p>Props, engines, wheels, textures and build tools made in Blender with Python. Any build can pull them in.</p></a></li>
           <li><a class="item" href="https://github.com/cuppacodes/cuppa_vinyard"><span class="row"><span class="name">Cuppa Vineyard</span><span class="leader"></span><span class="tag">script</span></span><p>A wine job: harvest grapes across five vineyard zones, craft seven recipes, then age and drink them. Six levels of drunk.</p></a></li>
           <li><a class="item" href="https://github.com/cuppacodes/cuppa_limit"><span class="row"><span class="name">Cuppa Limit</span><span class="leader"></span><span class="tag">script</span></span><p>A vehicle speed limiter in MPH or KPH, with braking force and optional warnings.</p></a></li>
